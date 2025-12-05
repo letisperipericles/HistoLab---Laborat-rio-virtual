@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | HistoLab</title>
+  <link rel="stylesheet" href="professor.css">
+</head>
+<body>
+
+<header>
+  <h1>Login do Professor</h1>
+  <p>Acesse sua área exclusiva</p>
+</header>
+
+<section class="painel-geral">
+  <div class="card">
+    <input type="text" id="login-user" placeholder="Usuário">
+    <input type="password" id="login-senha" placeholder="Senha">
+    <button onclick="entrar()">Entrar</button>
+    <p id="msg-login"></p>
+  </div>
+</section>
+
+<a href="registro.html" class="btn-voltar">Criar conta</a>
+
+<script>
+function entrar() {
+  const user = document.getElementById("login-user").value;
+  const senha = document.getElementById("login-senha").value;
+
+  const userSalvo = localStorage.getItem("usuario");
+  const senhaSalva = localStorage.getItem("senha");
+
+  if (user === userSalvo && senha === senhaSalva) {
+    localStorage.setItem("logado", "sim");
+    window.location.href = "professor.html";
+  } else {
+    document.getElementById("msg-login").innerText = "❌ Dados incorretos.";
+  }
+}
+</script>
+
+</body>
+</html>

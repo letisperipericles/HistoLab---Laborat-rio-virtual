@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HistoLab - Laboratório Virtual de Histologia</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <img src="logo1.png" alt="Logo do HistoLab" class="logo">
+    <h1>Laboratório Virtual de Histologia</h1>
+  </header>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tecido Epitelial</title>
+  <link rel="stylesheet" href="nervoso.css">
+</head>
+
+<section class="tecido">
+  <!-- Bloco 1: imagem esquerda, texto direita -->
+  <div class="bloco">
+    <div class="midia">
+      <div class="hover-swap">
+        <img src="epitelial.png" alt="Epitélio pavimentoso" class="img-normal">
+        <img src="muscular.png" alt="Detalhe epitélio pavimentoso" class="img-hover">
+      </div>
+      <figcaption class="legenda">HE, aumento médio</figcaption>
+    </div>
+
+    <div class="texto">
+      <h2>Tecido epitelial</h2>
+      <p>Reveste superfícies e cavidades; especializa-se em proteção, absorção, secreção e percepção.</p>
+      <ul>
+        <li><strong>Proteção:</strong> pele (epitélio estratificado).</li>
+        <li><strong>Absorção:</strong> intestino delgado (epitélio cilíndrico com microvilosidades).</li>
+        <li><strong>Secreção:</strong> epitélio glandular (exócrinas e endócrinas).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bloco 2: texto esquerda, imagem direita -->
+  <div class="bloco invertido">
+    <div class="texto">
+      <h2>Classificações</h2>
+      <p>Baseadas em número de camadas e forma celular.</p>
+      <ol>
+        <li><strong>Simples:</strong> uma camada (pavimentoso, cúbico, cilíndrico).</li>
+        <li><strong>Estratificado:</strong> várias camadas (pavimentoso queratinizado e não-queratinizado).</li>
+        <li><strong>Pseudoestratificado:</strong> núcleos em diferentes alturas; uma camada (vias aéreas).</li>
+      </ol>
+    </div>
+
+    <div class="midia">
+     <div class="hover-swap">
+  <img src="epitelial1.jpg" alt="Epitélio pavimentoso" class="img-normal">
+  <img src="epitelial1_det.jpg" alt="Detalhe epitélio pavimentoso" class="img-hover">
+</div>
+<figcaption class="legenda">HE, aumento médio</figcaption>
+    </div>
+  </div>
+
+  <!-- Bloco 3: imagem esquerda, texto direita -->
+  <div class="bloco">
+    <div class="midia">
+      <div class="hover-swap">
+        <img src="epitelial3.jpg" alt="Epitélio glandular" class="img-normal">
+        <img src="epitelial3_det.jpg" alt="Ácinos e ductos" class="img-hover">
+      </div>
+      <figcaption class="legenda">Glândula exócrina</figcaption>
+    </div>
+
+    <div class="texto">
+      <h2>Especializações apicais</h2>
+      <p>Estruturas que aumentam função do epitélio.</p>
+      <ul>
+        <li><strong>Microvilosidades:</strong> absorção (enterócitos).</li>
+        <li><strong>Cílios:</strong> movimento de fluido (traqueia, tubas uterinas).</li>
+        <li><strong>Esterocílios:</strong> longos; reabsorção (epidídimo).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<a href="index.html" class="btn-voltar">Voltar para o início</a>
+
+ <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 HistoLab - Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Script para submenu -->
+  <script>
+    function toggleSubmenu() {
+      var submenu = document.getElementById("submenu");
+      if (submenu.style.display === "block") {
+        submenu.style.display = "none";
+      } else {
+        submenu.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

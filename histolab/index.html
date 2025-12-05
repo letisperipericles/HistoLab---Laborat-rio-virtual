@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HistoLab - Laboratório Virtual de Histologia</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <img src="Copilot_20251116_180235.png" alt="Logo do HistoLab" class="logo">
+    <h1>Laboratório Virtual de Histologia</h1>
+  </header>
+
+  <!-- Menu principal -->
+<nav>
+    <ul>
+      <li><a href="index.html" class="botao">Início</a></li>
+      <li><a href="Contato.html" class="botao">Contato</a></li>
+      <li><a href="Referências bibliográficas.html" class="botao">Referências bibliográficas</a></li>
+      <li><a href="Área do estudante.html" class="botao">Área do Estudante</a></li>
+       <li><a href="professor.html" class="botao">Área do Professor</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <!-- Introdução -->
+    <section class="bem-vindo">
+      <h2>Bem-vindo(a) ao HistoLab</h2>
+      <p>
+        Este laboratório virtual foi criado para facilitar o
+        aprendizado, oferecendo imagens, descrições e atividades interativas.
+      </p>
+    </section>
+
+    <!-- Métodos de estudo -->
+    <section class="metodos-estudo">
+      <div class="botoes-metodos">
+        <button class="btn-metodo" onclick="toggleSubmenu()">Introdução à Histologia Básica</button>
+        <div id="submenu" class="submenu">
+         <a href="conceitos.html" class="btn-sub">Conceitos básicos</a>
+          <a href="metodos.html" class="btn-sub">Preparação de amostras para análise microscópica</a>
+      </div>
+    </section>
+
+    <!-- Principais tipos de tecidos -->
+    <section class="tecidos">
+  <h2>Principais Tipos de Tecidos</h2>
+  <div class="cards-tecidos">
+    <a href="epitelial.html" class="card" aria-label="Abrir página do tecido epitelial">
+      <img src="epitelial.png" alt="Tecido Epitelial" class="img-card">
+      <h3>Tecido Epitelial</h3>
+    </a>
+
+    <a href="conjuntivo.html" class="card" aria-label="Abrir página do tecido conjuntivo">
+      <img src="conjuntivo.png" alt="Tecido Conjuntivo" class="img-card">
+      <h3>Tecido Conjuntivo</h3>
+    </a>
+
+    <a href="muscular.html" class="card" aria-label="Abrir página do tecido muscular">
+      <img src="muscular.png" alt="Tecido Muscular" class="img-card">
+      <h3>Tecido Muscular</h3>
+    </a>
+
+    <a href="nervoso.html" class="card" aria-label="Abrir página do tecido nervoso">
+      <img src="nervoso.png" alt="Tecido Nervoso" class="img-card">
+      <h3>Tecido Nervoso</h3>
+    </a>
+  </div>
+</section>
+
+  </main>
+  
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 HistoLab - Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Script para submenu -->
+  <script>
+    function toggleSubmenu() {
+      var submenu = document.getElementById("submenu");
+      if (submenu.style.display === "block") {
+        submenu.style.display = "none";
+      } else {
+        submenu.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

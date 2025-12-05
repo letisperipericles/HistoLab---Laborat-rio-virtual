@@ -1,0 +1,125 @@
+/* Estilo geral da seção dos tecidos */
+.tecido-guide {
+  max-width: 40px;
+  margin: 40px auto 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #121822;
+}
+
+/* Cada bloco alterna mídia + texto */
+.bloco {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr; /* imagem levemente maior */
+  gap: 28px;
+  align-items: center;
+}
+
+.bloco.invertido {
+  grid-template-columns: 1fr 1.1fr; /* inverte ordem */
+}
+
+/* Área de mídia (imagem + legenda) */
+.midia {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Componente hover-swap: troca imagem e mostra descrição */
+.hover-swap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* proporção agradável */
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.12);
+  cursor: pointer;
+  background: #000;
+}
+
+.hover-swap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease;
+}
+
+.hover-swap .img-hover {
+  opacity: 0;
+}
+
+.hover-swap:hover .img-normal {
+  opacity: 0;
+}
+
+.hover-swap:hover .img-hover {
+  opacity: 1;
+}
+
+/* Card de descrição sobre a imagem */
+.hover-swap .tecido {
+  position: absolute;
+  bottom: 50;
+  left: 50px;
+  width: 100%;
+  padding: 50px 60px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(36,37,70,0.92) 60%, rgba(36,37,70,0.96) 100%);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hover-swap .descricao h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.hover-swap .descricao p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hover-swap:hover .descricao {
+  opacity: 1;
+}
+
+/* Legenda abaixo da imagem */
+.legenda {
+  font-size: 0.85rem;
+  color: #444;
+  text-align: center;
+}
+
+/* Texto explicativo */
+.texto {
+  width: 60%;            /* controla a largura do bloco de texto */
+  margin: 20px auto 20px auto;        /* margem horizontal (direita e esquerda) */
+  line-height: 1,5;
+  text-align: justify;
+}
+
+.texto h2 {
+  color: #0c1538;
+  margin-bottom: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .bloco,
+  .bloco.invertido {
+    grid-template-columns: 1fr;
+  }
+  .hover-swap { aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 600px) {
+  .tecido-guide { gap: 32px; }
+  .hover-swap { border-radius: 10px; }
+  .hover-swap .descricao p { font-size: 0.9rem; }
+}

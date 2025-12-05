@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HistoLab — Conceitos básicos de Histologia</title>
+
+  <style>
+    :root{
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --border: #374151;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      background: linear-gradient(135deg, var(--bg), #0b1020 60%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+    .title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: #0d1426;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: all .2s ease;
+    }
+    .tab:hover {
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 2px #38bdf822;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #0d1426, #182034);
+      border-color: var(--accent);
+    }
+
+    /* Grid de conceitos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    /* Cartões principais */
+    .card {
+      grid-column: span 12;
+      background:
+        linear-gradient(180deg, #1f2937ee, #1f2937f8),
+        radial-gradient(1200px 1200px at 0% 0%, #ffffff0a, #0000);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 32px #0000004a;
+    }
+    @media (min-width: 720px) {
+      .card.half { grid-column: span 6; }
+      .card.third { grid-column: span 4; }
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Lista com rótulos em destaque */
+    .list {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #202a38;
+    }
+    .item b {
+      color: #fff;
+    }
+    .item span {
+      color: var(--muted);
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 28px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #121826;
+      display: grid; gap: 8px;
+      color: var(--muted);
+    }
+    .refs {
+      display: grid; gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Acessibilidade visual */
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header aria-label="Cabeçalho">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="title">
+        <h1>Conceitos básicos de Histologia</h1>
+        <p>Estrutura essencial: definição, níveis de organização, tipos de tecidos, técnicas e importância.</p>
+      </div>
+    </header>
+
+    <main aria-label="Conteúdo">
+      <section id="conceitos" class="grid">
+        <!-- O que é Histologia -->
+        <article class="card">
+          <h2>O que é Histologia</h2>
+          <p>
+            A Histologia é a ciência que estuda os tecidos do corpo humano e animal, analisando sua estrutura microscópica e
+            relacionando-a com suas funções. Atua como ponte entre biologia celular e anatomia, explicando como as células se organizam
+            para formar tecidos, órgãos e sistemas.
+          </p>
+        </article>
+
+        <!-- Níveis de organização -->
+        <article class="card half">
+          <h2>Níveis de organização</h2>
+          <div class="list" role="list">
+            <div class="item" role="listitem">
+              <b>Célula:</b> <span>Unidade básica da vida.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Tecido:</b> <span>Conjunto de células semelhantes com função específica.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Órgão:</b> <span>Estrutura formada por diferentes tecidos integrados.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Sistema:</b> <span>Conjunto de órgãos que atuam de forma coordenada.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Principais tipos de tecidos -->
+        <article class="card half">
+          <h2>Principais tipos de tecidos</h2>
+          <div class="list" role="list">
+            <div class="item" role="listitem">
+              <b>Epitelial:</b> <span>Reveste superfícies e cavidades; proteção, absorção e secreção.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Conjuntivo:</b> <span>Suporte e ligação; inclui ossos, cartilagem, sangue e adiposo.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Muscular:</b> <span>Movimento; tipos esquelético, cardíaco e liso.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Nervoso:</b> <span>Condução de impulsos; neurônios e células da glia.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Técnicas básicas de estudo -->
+        <article class="card third">
+          <h2>Técnicas básicas de estudo</h2>
+          <div class="list">
+            <div class="item">
+              <b>Microscopia:</b> <span>Óptica e eletrônica para observar detalhes estruturais.</span>
+            </div>
+            <div class="item">
+              <b>Colorações:</b> <span>Hematoxilina-eosina e outras para diferenciar componentes.</span>
+            </div>
+            <div class="item">
+              <b>Atlas:</b> <span>Referências visuais para identificar tecidos e células.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Importância da Histologia -->
+        <article class="card third">
+          <h2>Importância da Histologia</h2>
+          <p>
+            Compreender a estrutura e a função dos tecidos em condições normais e reconhecer alterações em doenças fundamenta a patologia
+            e apoia áreas como medicina, odontologia, biologia e enfermagem.
+          </p>
+        </article>
+
+        <!-- Dicas de estudo (opcional) -->
+        <article class="card third">
+          <h2>Dicas de estudo</h2>
+          <div class="list">
+            <div class="item">
+              <b>Visualize:</b> <span>Compare cortes histológicos com esquemas simplificados.</span>
+            </div>
+            <div class="item">
+              <b>Relacione:</b> <span>Associe forma à função em cada tecido.</span>
+            </div>
+            <div class="item">
+              <b>Repita:</b> <span>Revisões curtas e frequentes fixam os conceitos.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <a href="index.html" class="btn-voltar">Voltar para o início</a>
+
+    <footer aria-label="Rodapé">
+      <div style="margin-top:6px;">© 2025 HistoLab — Todos os direitos reservados</div>
+    </footer>
+  </div>
+</body>
+</html>

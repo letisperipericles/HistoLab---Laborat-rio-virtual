@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Histolab — Área do Professor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0b1023;
+      --panel:#12193a;
+      --panel-alt:#0f1630;
+      --accent:#5ad1e8;
+      --accent-2:#77ffa3;
+      --warn:#ffcf5a;
+      --danger:#ff6b6b;
+      --text:#e7f2ff;
+      --muted:#9fb4d4;
+      --border:#25305c;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 70% 10%, #14204a, var(--bg));
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* Layout */
+    .app{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 64px 1fr;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main";
+      height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      grid-area:sidebar;
+      background:linear-gradient(180deg, var(--panel) 0%, var(--panel-alt) 100%);
+      border-right:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      padding:16px;
+      gap:10px;
+      position:relative;
+      overflow:auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:8px 6px 16px 6px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:10px;
+    }
+    .logo{
+      width:36px;height:36px;border-radius:50%;
+      background:conic-gradient(from 40deg, #5ad1e8, #77ffa3, #5ad1e8);
+      mask: radial-gradient(circle at 50% 50%, black 60%, transparent 61%);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:6px;
+      border:2px solid #0b1023; border-radius:50%;
+    }
+    .brand h1{font-size:16px;margin:0}
+    .brand small{color:var(--muted)}
+
+    .menu{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .menu button{
+      display:flex; align-items:center; gap:10px;
+      width:100%; padding:10px 12px;
+      border:none; border-radius:10px;
+      background:transparent; color:var(--text);
+      cursor:pointer; transition:.15s ease;
+      text-align:left;
+    }
+    .menu button:hover{background:#1c254d}
+    .menu button.active{
+      background:#192148; outline:1px solid var(--accent);
+      box-shadow:0 0 0 2px rgba(90,209,232,0.15) inset;
+    }
+    .menu .section-label{
+      margin-top:6px; margin-bottom:4px;
+      color:var(--muted); font-size:12px;
+      letter-spacing:.2px; padding:0 6px;
+    }
+    .icon{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:22px;height:22px; border-radius:6px;
+      background:#0e1535; outline:1px solid var(--border);
+      color:var(--accent);
+      font-size:14px;
+    }
+
+    /* Topbar */
+    .topbar{
+      grid-area:topbar;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 16px; background:linear-gradient(180deg, #0f1735, #0d1431);
+      border-bottom:1px solid var(--border);
+    }
+    .search{
+      display:flex; align-items:center; gap:8px;
+      background:#0e1535; border:1px solid var(--border);
+      border-radius:10px; padding:8px 10px; min-width:320px;
+    }
+    .search input{
+      background:transparent; border:none; outline:none; color:var(--text); width:100%;
+    }
+    .actions{display:flex; align-items:center; gap:10px}
+    .badge{
+      background:#0e1535; border:1px solid var(--border); color:var(--muted);
+      padding:6px 10px; border-radius:999px; font-size:12px;
+    }
+    .notify{
+      position:relative;
+      background:#0e1535; border:1px solid var(--border);
+      color:var(--accent); border-radius:12px; padding:8px; cursor:pointer;
+    }
+    .notify .dot{
+      position:absolute; top:6px; right:6px;
+      width:8px; height:8px; border-radius:50%; background:var(--warn);
+      box-shadow:0 0 0 2px rgba(255,207,90,.3);
+    }
+
+    /* Main */
+    .main{
+      grid-area:main; padding:16px;
+      overflow:auto;
+    }
+    .section{
+      display:none;
+      animation:fade .2s ease;
+    }
+    .section.active{display:block}
+    @keyframes fade{from{opacity:.4; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+    /* Cards & panels */
+    .grid{
+      display:grid; gap:12px;
+    }
+    .grid.cols-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .card{
+      background:linear-gradient(180deg, #10173a, #0f1630);
+      border:1px solid var(--border); border-radius:14px; padding:14px;
+    }
+    .card h3{margin:0 0 10px 0; font-size:16px}
+    .muted{color:var(--muted)}
+    .kpi{display:flex; align-items:center; justify-content:space-between}
+    .kpi .value{font-size:24px; font-weight:700}
+    .kpi .trend{font-size:12px}
+    .divider{height:1px; background:var(--border); margin:10px 0}
+
+    /* Charts (simple) */
+    .bar-chart{display:flex; align-items:flex-end; gap:8px; height:140px}
+    .bar{
+      width:28px; background:linear-gradient(180deg, #5ad1e8, #2a7d90);
+      border-radius:6px 6px 4px 4px;
+      box-shadow:0 4px 10px rgba(90,209,232,.2);
+    }
+    .bar small{display:block; text-align:center; margin-top:6px; color:var(--muted)}
+    .pie{
+      width:160px;height:160px; border-radius:50%;
+      background: conic-gradient(#5ad1e8 0 120deg, #77ffa3 120deg 220deg, #ffcf5a 220deg 360deg);
+      margin:auto; box-shadow:0 6px 18px rgba(90,209,232,.15);
+      border:1px solid var(--border);
+    }
+    canvas{background:#0c1433; border:1px solid var(--border); border-radius:10px}
+
+    /* Forms & lists */
+    label{display:block; font-size:12px; color:var(--muted); margin-bottom:4px}
+    input, select, textarea{
+      width:100%; padding:10px; border-radius:10px;
+      border:1px solid var(--border); background:#0e1535; color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:100px; resize:vertical}
+    .row{display:flex; gap:10px}
+    .row > *{flex:1}
+    .btn{
+      background:#192148; border:1px solid var(--border);
+      color:var(--text); padding:10px 12px; border-radius:10px;
+      cursor:pointer; transition:.15s ease;
+    }
+    .btn:hover{background:#1f2a57}
+    .btn.primary{background:linear-gradient(180deg, #1b2b55, #18254a); border-color:#2e3c74}
+    .btn.accent{background:linear-gradient(180deg, #2a7d90, #205e6c); border-color:#3daac0}
+    .tag{display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid var(--border); font-size:12px; color:var(--muted)}
+    .list{display:flex; flex-direction:column; gap:8px}
+    .list .item{
+      padding:10px; border:1px solid var(--border); border-radius:10px; background:#0e1535;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+
+    /* Comparação de lâminas */
+    .compare{
+      position:relative; width:100%; height:280px;
+      border:1px solid var(--border); border-radius:12px; overflow:hidden;
+      background:#0d1537;
+    }
+    .slide-a, .slide-b{
+      position:absolute; inset:0;
+      background-image: radial-gradient(transparent 56%, rgba(90,209,232,.08) 57%), 
+        repeating-linear-gradient(45deg, rgba(90,209,232,.08) 0 8px, transparent 8px 16px);
+      filter:saturate(1.2) contrast(1.05);
+    }
+    .slide-b{opacity:.5}
+    .compare .controls{position:absolute; bottom:10px; left:10px; right:10px}
+    .compare input[type=range]{width:100%}
+
+    /* Notificações (toast) */
+    .toast{
+      position:fixed; bottom:16px; right:16px;
+      display:flex; flex-direction:column; gap:10px; z-index:9999;
+    }
+    .toast .note{
+      background:#0f1634; border:1px solid var(--border);
+      padding:10px 12px; border-radius:12px; min-width:260px;
+      box-shadow:0 10px 24px rgba(0,0,0,.3);
+    }
+    .note .title{font-weight:600}
+    .note .time{font-size:12px; color:var(--muted)}
+
+    /* Gamificação */
+    .medal{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px; border:1px solid var(--border);
+      background:linear-gradient(180deg, #132055, #0f1b46);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    .medal .emoji{font-size:18px}
+    .rank-list .item .score{color:var(--accent-2); font-weight:700}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .app{grid-template-columns: 1fr; grid-template-areas: "topbar" "main"}
+      .sidebar{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Histolab</h1>
+          <small>Área do Professor</small>
+        </div>
+      </div>
+
+      <div class="menu">
+        <span class="section-label">Navegação</span>
+        <button class="active" data-section="dashboard"><span class="icon">🔬</span> Dashboard</button>
+        <button data-section="turmas"><span class="icon">👥</span> Turmas</button>
+        <button data-section="conteudo"><span class="icon">🧪</span> Conteúdo</button>
+        <button data-section="avaliacoes"><span class="icon">✅</span> Avaliações</button>
+        <button data-section="relatorios"><span class="icon">📊</span> Relatórios</button>
+        <button data-section="comunicacao"><span class="icon">💬</span> Comunicação</button>
+        <span class="section-label">Engajamento</span>
+        <button data-section="gamificacao"><span class="icon">🏅</span> Gamificação</button>
+        <button data-section="desafio"><span class="icon">🎯</span> Modo Desafio</button>
+      </div>
+
+      <div style="margin-top:auto">
+        <div class="card">
+          <h3>Notas rápidas</h3>
+          <div class="list">
+            <div class="item"><span class="tag">Dica</span><span>Use lâminas comparativas nas revisões</span></div>
+            <div class="item"><span class="tag">Hoje</span><span>Quiz: Tecidos epiteliais às 17h</span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search">
+        <span class="icon">🔎</span>
+        <input id="search" type="text" placeholder="Buscar alunos, materiais, atividades..." />
+      </div>
+      <div class="actions">
+        <span class="badge">Semestre 2025.2</span>
+        <button id="notifyBtn" class="notify">
+          🔔
+          <span class="dot" id="notifyDot" style="display:none"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Dashboard -->
+      <section id="dashboard" class="section active">
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Visão geral</h3>
+            <div class="kpi">
+              <div>
+                <div class="value" id="kpiMedia">8.4</div>
+                <div class="muted">Média da turma</div>
+              </div>
+              <div class="trend tag">+0.3 esta semana</div>
+            </div>
+            <div class="divider"></div>
+            <div class="bar-chart" id="barChart">
+              <!-- Bars via JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Distribuição de acertos</h3>
+            <div class="pie" aria-label="Gráfico de pizza acertos por tema"></div>
+            <div class="row" style="margin-top:10px">
+              <span class="tag" style="border-color:#2a7d90">Epitélio</span>
+              <span class="tag" style="border-color:#2f8b50">Conjuntivo</span>
+              <span class="tag" style="border-color:#a8842b">Muscular</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Atividade recente</h3>
+            <canvas id="lineChart" width="360" height="160"></canvas>
+            <div class="muted" style="margin-top:8px">Participação por dia</div>
+          </div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Notificações</h3>
+            <div class="list" id="notifyList"></div>
+            <button class="btn" id="pushNotify">Enviar aviso de estudo</button>
+          </div>
+
+          <div class="card">
+            <h3>Comparação de lâminas</h3>
+            <div class="compare" id="compare">
+              <div class="slide-a"></div>
+              <div class="slide-b" id="slideB"></div>
+              <div class="controls">
+                <label>Transparência da lâmina B</label>
+                <input type="range" id="opacityRange" min="0" max="100" value="50" />
+              </div>
+            </div>
+            <div class="muted" style="margin-top:8px">Use para comparar tecido saudável vs patológico.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Turmas -->
+      <section id="turmas" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Gerenciar turmas</h3>
+            <div class="row">
+              <div>
+                <label>Nome da turma</label>
+                <input id="className" placeholder="Histologia I - 2025.2" />
+              </div>
+              <div>
+                <label>Turno</label>
+                <select id="classShift">
+                  <option>Matutino</option>
+                  <option>Vespertino</option>
+                  <option>Noturno</option>
+                </select>
+              </div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <div>
+                <label>Código de acesso</label>
+                <input id="classCode" readonly placeholder="Gerar código..." />
+              </div>
+              <div style="align-self:flex-end">
+                <button class="btn accent" id="genCode">Gerar código</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <button class="btn primary" id="createClass">Criar turma</button>
+            <div class="muted" style="margin-top:8px">As turmas criadas aparecerão abaixo.</div>
+          </div>
+
+          <div class="card">
+            <h3>Turmas criadas</h3>
+            <div class="list" id="classList"></div>
+          </div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Alunos</h3>
+            <div class="row">
+              <div>
+                <label>Nome do aluno</label>
+                <input id="studentName" placeholder="Ex: Ana Souza" />
+              </div>
+              <div>
+                <label>Turma</label>
+                <select id="studentClass"></select>
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              <button class="btn primary" id="addStudent">Adicionar aluno</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Lista de alunos</h3>
+            <div class="list" id="studentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conteúdo -->
+      <section id="conteudo" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Upload de materiais</h3>
+            <label>Tipo de material</label>
+            <select id="contentType">
+              <option>Lâmina virtual</option>
+              <option>Imagem</option>
+              <option>Vídeo</option>
+              <option>PDF</option>
+            </select>
+            <label style="margin-top:8px">Título</label>
+            <input id="contentTitle" placeholder="Epitélios de revestimento" />
+            <label style="margin-top:8px">Descrição</label>
+            <textarea id="contentDesc" placeholder="Notas e pontos-chave para a aula..."></textarea>
+            <div style="margin-top:8px">
+              <button class="btn primary" id="uploadContent">Adicionar à biblioteca</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Biblioteca</h3>
+            <div class="list" id="libraryList"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Aulas interativas</h3>
+          <div class="row">
+            <div>
+              <label>Título da aula</label>
+              <input id="lessonTitle" placeholder="Tecidos epiteliais – aula 1" />
+            </div>
+            <div>
+              <label>Materiais vinculados</label>
+              <select id="lessonMaterial"></select>
+            </div>
+          </div>
+          <label style="margin-top:8px">Objetivos</label>
+          <textarea id="lessonGoals" placeholder="Defina objetivos claros e mensuráveis..."></textarea>
+          <div style="margin-top:8px">
+            <button class="btn primary" id="createLesson">Criar aula</button>
+          </div>
+          <div class="divider"></div>
+          <div class="list" id="lessonList"></div>
+        </div>
+      </section>
+
+      <!-- Avaliações -->
+      <section id="avaliacoes" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Criar quiz</h3>
+            <label>Título do quiz</label>
+            <input id="quizTitle" placeholder="Identificação de tecidos" />
+            <label style="margin-top:8px">Pergunta</label>
+            <input id="quizQ1" placeholder="Ex: Qual tecido reveste superfícies?" />
+            <div class="row" style="margin-top:8px">
+              <div><label>Opção A</label><input id="quizA" placeholder="Epitelial" /></div>
+              <div><label>Opção B</label><input id="quizB" placeholder="Conjuntivo" /></div>
+              <div><label>Opção C</label><input id="quizC" placeholder="Muscular" /></div>
+            </div>
+            <label style="margin-top:8px">Resposta correta</label>
+            <select id="quizCorrect">
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+            </select>
+            <div style="margin-top:8px">
+              <button class="btn primary" id="createQuiz">Salvar quiz</button>
+              <button class="btn" id="simulateQuiz">Simular envio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Banco de questões</h3>
+            <div class="list" id="quizList"></div>
+          </div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Modo correção</h3>
+            <div class="list" id="submissionsList"></div>
+          </div>
+          <div class="card">
+            <h3>Feedback</h3>
+            <label>Comentário do professor</label>
+            <textarea id="feedbackText" placeholder="Apontar estruturas, elogiar acertos, orientar revisão..."></textarea>
+            <div style="margin-top:8px"><button class="btn primary" id="sendFeedback">Enviar feedback</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Relatórios -->
+      <section id="relatorios" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Painel de desempenho</h3>
+            <div class="list" id="reportList"></div>
+          </div>
+          <div class="card">
+            <h3>Exportar</h3>
+            <label>Formato</label>
+            <select id="exportFormat">
+              <option value="csv">CSV</option>
+              <option value="json">JSON</option>
+            </select>
+            <div style="margin-top:8px">
+              <button class="btn primary" id="exportBtn">Exportar relatórios</button>
+            </div>
+            <div class="muted" style="margin-top:8px">Baixe estatísticas por turma e por aluno.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comunicação -->
+      <section id="comunicacao" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Fórum de dúvidas</h3>
+            <label>Título</label>
+            <input id="forumTitle" placeholder="Ex: Dúvidas sobre tecido conjuntivo" />
+            <label style="margin-top:8px">Mensagem</label>
+            <textarea id="forumMsg" placeholder="Descreva a dúvida..."></textarea>
+            <div style="margin-top:8px"><button class="btn primary" id="postForum">Publicar</button></div>
+            <div class="divider"></div>
+            <div class="list" id="forumList"></div>
+          </div>
+
+          <div class="card">
+            <h3>Mensagens privadas</h3>
+            <label>Aluno</label>
+            <select id="msgStudent"></select>
+            <label style="margin-top:8px">Mensagem</label>
+            <textarea id="msgText" placeholder="Escreva uma orientação ou feedback curto..."></textarea>
+            <div style="margin-top:8px"><button class="btn primary" id="sendMsg">Enviar</button></div>
+            <div class="divider"></div>
+            <div class="list" id="msgList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamificação -->
+      <section id="gamificacao" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Medalhas</h3>
+            <div class="row" style="flex-wrap:wrap; gap:10px">
+              <div class="medal"><span class="emoji">🏅</span><span>Explorador de Lâminas</span></div>
+              <div class="medal"><span class="emoji">🔬</span><span>Mestre do Microscópio</span></div>
+              <div class="medal"><span class="emoji">🧠</span><span>Memória Histológica</span></div>
+              <div class="medal"><span class="emoji">⚡</span><span>Resposta Rápida</span></div>
+            </div>
+            <div class="divider"></div>
+            <label>Conceder medalha</label>
+            <div class="row">
+              <select id="badgeStudent"></select>
+              <select id="badgeType">
+                <option>Explorador de Lâminas</option>
+                <option>Mestre do Microscópio</option>
+                <option>Memória Histológica</option>
+                <option>Resposta Rápida</option>
+              </select>
+            </div>
+            <div style="margin-top:8px"><button class="btn primary" id="grantBadge">Conceder</button></div>
+            <div class="list" id="badgeList" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card">
+            <h3>Ranking de participação</h3>
+            <div class="rank-list list" id="rankList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modo Desafio -->
+      <section id="desafio" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Criar desafio</h3>
+            <label>Título</label>
+            <input id="challengeTitle" placeholder="Identifique o tecido na lâmina surpresa" />
+            <label style="margin-top:8px">Dica</label>
+            <input id="challengeHint" placeholder="Ex: Observe o arranjo celular..." />
+            <div style="margin-top:8px">
+              <button class="btn primary" id="createChallenge">Lançar desafio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Desafios ativos</h3>
+            <div class="list" id="challengeList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Estado simples em memória
+    const state = {
+      classes: [],
+      students: [],
+      library: [],
+      lessons: [],
+      quizzes: [],
+      submissions: [],
+      reports: [],
+      forum: [],
+      messages: [],
+      badges: [],
+      ranking: [],
+      challenges: [],
+      notifications: []
+    };
+
+    // Utilitários
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    function toast(title, msg){
+      const t = document.createElement('div');
+      t.className = 'note';
+      t.innerHTML = `<div class="title">${title}</div><div>${msg}</div><div class="time">Agora</div>`;
+      $('#toast').appendChild(t);
+      setTimeout(()=> { t.remove(); }, 4500);
+    }
+
+    // Navegação
+    $$('.menu button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        $$('.menu button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const id = btn.dataset.section;
+        $$('.section').forEach(s=>s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+      });
+    });
+
+    // Dashboard charts
+    function renderBars(){
+      const data = [72, 64, 88, 55, 91];
+      const labels = ['A1','A2','A3','A4','A5'];
+      const wrap = $('#barChart'); wrap.innerHTML = '';
+      data.forEach((v,i)=>{
+        const c = document.createElement('div');
+        c.style.display = 'flex'; c.style.flexDirection='column'; c.style.alignItems='center';
+        c.innerHTML = `<div class="bar" style="height:${Math.round(v*1.2)}px"></div><small>${labels[i]}</small>`;
+        wrap.appendChild(c);
+      });
+    }
+    function renderLine(){
+      const cvs = $('#lineChart');
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0,0,cvs.width,cvs.height);
+      // axes
+      ctx.strokeStyle = '#25305c'; ctx.lineWidth = 1;
+      ctx.strokeRect(32,16,cvs.width-48,cvs.height-40);
+      // line
+      const points = [8,12,9,14,16,13,18,15,20,22,21,19];
+      ctx.beginPath(); ctx.strokeStyle = '#5ad1e8'; ctx.lineWidth = 2;
+      points.forEach((p,i)=>{
+        const x = 40 + i*((cvs.width-80)/(points.length-1));
+        const y = cvs.height-24 - p*5;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+      // fill
+      ctx.lineTo(cvs.width-40, cvs.height-24);
+      ctx.lineTo(40, cvs.height-24);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(90,209,232,.12)';
+      ctx.fill();
+    }
+    renderBars();
+    renderLine();
+
+    // Comparação de lâminas
+    $('#opacityRange').addEventListener('input', e=>{
+      $('#slideB').style.opacity = (e.target.value/100).toString();
+    });
+
+    // Notificações
+    const notifyDot = $('#notifyDot');
+    const notifyBtn = $('#notifyBtn');
+    notifyBtn.addEventListener('click', ()=> {
+      notifyDot.style.display = 'none';
+      toast('Notificações', 'Sem novos avisos.');
+    });
+    $('#pushNotify').addEventListener('click', ()=>{
+      const note = { title:'Revisão recomendada', text:'Estudar lâminas de tecido epitelial antes do quiz.', time:new Date() };
+      state.notifications.push(note);
+      notifyDot.style.display = 'block';
+      const li = document.createElement('div');
+      li.className='item'; li.innerHTML = `<span>${note.title}</span><span class="muted">${note.text}</span>`;
+      $('#notifyList').prepend(li);
+      toast('Aviso enviado', 'Todos os alunos foram notificados.');
+    });
+
+    // Turmas
+    $('#genCode').addEventListener('click', ()=>{
+      $('#classCode').value = 'HL-' + Math.random().toString(36).substring(2,7).toUpperCase();
+    });
+    $('#createClass').addEventListener('click', ()=>{
+      const name = $('#className').value.trim();
+      const shift = $('#classShift').value;
+      const code = $('#classCode').value || ('HL-' + Math.random().toString(36).substring(2,7).toUpperCase());
+      if(!name){ toast('Erro', 'Informe o nome da turma.'); return; }
+      const cls = { id: crypto.randomUUID(), name, shift, code };
+      state.classes.push(cls);
+      renderClasses();
+      toast('Turma criada', `${name} (${shift})`);
+      $('#studentClass').innerHTML = state.classes.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+      $('#msgStudent').innerHTML = state.students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+    });
+    function renderClasses(){
+      const list = $('#classList'); list.innerHTML = '';
+      state.classes.forEach(c=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${c.name}</strong> <span class="tag">${c.shift}</span> <span class="tag">${c.code}</span></div>
+                        <button class="btn" data-id="${c.id}">Remover</button>`;
+        el.querySelector('button').addEventListener('click', ()=>{
+          state.classes = state.classes.filter(x=>x.id!==c.id);
+          renderClasses();
+        });
+        list.appendChild(el);
+      });
+      // Update selectors
+      $('#studentClass').innerHTML = state.classes.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    }
+
+    // Alunos
+    $('#addStudent').addEventListener('click', ()=>{
+      const name = $('#studentName').value.trim();
+      const classId = $('#studentClass').value;
+      if(!name || !classId){ toast('Erro', 'Informe nome e turma.'); return; }
+      const s = { id: crypto.randomUUID(), name, classId, score: 0 };
+      state.students.push(s);
+      renderStudents();
+      renderRanking();
+      $('#msgStudent').innerHTML = state.students.map(st=>`<option value="${st.id}">${st.name}</option>`).join('');
+      $('#badgeStudent').innerHTML = state.students.map(st=>`<option value="${st.id}">${st.name}</option>`).join('');
+      toast('Aluno adicionado', name);
+    });
+    function renderStudents(){
+      const list = $('#studentList'); list.innerHTML = '';
+      state.students.forEach(s=>{
+        const cls = state.classes.find(c=>c.id===s.classId);
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<span>${s.name} <span class="tag">${cls?cls.name:'Sem turma'}</span></span>
+                        <span class="tag">Score: ${s.score}</span>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Conteúdo
+    $('#uploadContent').addEventListener('click', ()=>{
+      const type = $('#contentType').value;
+      const title = $('#contentTitle').value.trim();
+      const desc = $('#contentDesc').value.trim();
+      if(!title){ toast('Erro','Título obrigatório.'); return; }
+      const item = { id: crypto.randomUUID(), type, title, desc };
+      state.library.push(item);
+      renderLibrary();
+      renderLessonMaterialOptions();
+      toast('Conteúdo adicionado', `${title} (${type})`);
+    });
+    function renderLibrary(){
+      const list = $('#libraryList'); list.innerHTML = '';
+      state.library.forEach(i=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${i.title}</strong> <span class="tag">${i.type}</span> <span class="muted">${i.desc}</span></div>
+                        <button class="btn" data-id="${i.id}">Remover</button>`;
+        el.querySelector('button').addEventListener('click', ()=>{
+          state.library = state.library.filter(x=>x.id!==i.id);
+          renderLibrary(); renderLessonMaterialOptions();
+        });
+        list.appendChild(el);
+      });
+    }
+    function renderLessonMaterialOptions(){
+      $('#lessonMaterial').innerHTML = state.library.map(i=>`<option value="${i.id}">${i.title}</option>`).join('');
+    }
+
+    // Aulas
+    $('#createLesson').addEventListener('click', ()=>{
+      const title = $('#lessonTitle').value.trim();
+      const mat = $('#lessonMaterial').value;
+      const goals = $('#lessonGoals').value.trim();
+      if(!title){ toast('Erro','Título da aula obrigatório.'); return; }
+      state.lessons.push({ id: crypto.randomUUID(), title, mat, goals });
+      renderLessons(); toast('Aula criada', title);
+    });
+    function renderLessons(){
+      const list = $('#lessonList'); list.innerHTML = '';
+      state.lessons.forEach(l=>{
+        const mat = state.library.find(m=>m.id===l.mat);
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${l.title}</strong> <span class="tag">${mat?mat.title:'Sem material'}</span> <span class="muted">${l.goals}</span></div>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Avaliações
+    $('#createQuiz').addEventListener('click', ()=>{
+      const title = $('#quizTitle').value.trim();
+      const q = $('#quizQ1').value.trim();
+      const A = $('#quizA').value.trim();
+      const B = $('#quizB').value.trim();
+      const C = $('#quizC').value.trim();
+      const correct = $('#quizCorrect').value;
+      if(!title || !q || !A || !B || !C){ toast('Erro','Preencha todos os campos.'); return; }
+      const quiz = { id: crypto.randomUUID(), title, q, options:{A,B,C}, correct };
+      state.quizzes.push(quiz);
+      renderQuizzes();
+      toast('Quiz criado', title);
+    });
+    function renderQuizzes(){
+      const list = $('#quizList'); list.innerHTML = '';
+      state.quizzes.forEach(qz=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${qz.title}</strong> <span class="muted">${qz.q}</span></div>
+                        <span class="tag">Correta: ${qz.correct}</span>`;
+        list.appendChild(el);
+      });
+    }
+    $('#simulateQuiz').addEventListener('click', ()=>{
+      if(state.quizzes.length===0){ toast('Ops','Crie um quiz primeiro.'); return; }
+      const quiz = state.quizzes[state.quizzes.length-1];
+      const randomStudent = state.students[Math.floor(Math.random()*Math.max(1,state.students.length))];
+      const pick = ['A','B','C'][Math.floor(Math.random()*3)];
+      const ok = pick===quiz.correct;
+      const sub = {
+        id: crypto.randomUUID(),
+        student: randomStudent ? randomStudent.name : 'Aluno Anônimo',
+        quiz: quiz.title,
+        correct: ok,
+        choice: pick
+      };
+      state.submissions.push(sub);
+      renderSubmissions();
+      // pontuação
+      if(randomStudent){
+        randomStudent.score += ok ? 10 : 3;
+        renderStudents(); renderRanking();
+      }
+      toast('Envio simulado', `${sub.student} — ${ok?'Acertou':'Errou'}`);
+    });
+    function renderSubmissions(){
+      const list = $('#submissionsList'); list.innerHTML = '';
+      state.submissions.slice().reverse().forEach(s=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${s.student}</strong> <span class="tag">${s.quiz}</span> <span class="tag">${s.correct?'Acerto':'Erro'}</span></div>
+                        <button class="btn" data-id="${s.id}">Selecionar</button>`;
+        el.querySelector('button').addEventListener('click', ()=>{
+          $('#feedbackText').value = `Ótimo trabalho, ${s.student}. Revise a identificação de ${s.quiz} e observe as características chave.`;
+          toast('Submissão selecionada', `${s.student}`);
+        });
+        list.appendChild(el);
+      });
+    }
+    $('#sendFeedback').addEventListener('click', ()=>{
+      const txt = $('#feedbackText').value.trim();
+      if(!txt){ toast('Erro','Escreva um feedback.'); return; }
+      toast('Feedback enviado','O aluno receberá sua mensagem.');
+      $('#feedbackText').value='';
+    });
+
+    // Relatórios
+    function renderReports(){
+      const list = $('#reportList'); list.innerHTML = '';
+      const byClass = {};
+      state.students.forEach(s=>{
+        byClass[s.classId] = byClass[s.classId] || { score:0, count:0 };
+        byClass[s.classId].score += s.score;
+        byClass[s.classId].count += 1;
+      });
+      Object.entries(byClass).forEach(([classId, agg])=>{
+        const cls = state.classes.find(c=>c.id===classId);
+        const avg = agg.count ? (agg.score/agg.count).toFixed(1) : '0.0';
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<span><strong>${cls?cls.name:'Sem turma'}</strong> <span class="muted">Média: ${avg}</span></span>
+                        <span class="tag">${agg.count} alunos</span>`;
+        list.appendChild(el);
+      });
+    }
+    $('#exportBtn').addEventListener('click', ()=>{
+      const fmt = $('#exportFormat').value;
+      const rows = [['Aluno','Turma','Score']];
+      state.students.forEach(s=>{
+        const cls = state.classes.find(c=>c.id===s.classId);
+        rows.push([s.name, cls?cls.name:'Sem turma', s.score]);
+      });
+      if(fmt==='csv'){
+        const csv = rows.map(r=>r.join(',')).join('\n');
+        const blob = new Blob([csv], {type:'text/csv'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'relatorio_histolab.csv';
+        a.click();
+      } else {
+        const blob = new Blob([JSON.stringify(state.students,null,2)], {type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'relatorio_histolab.json';
+        a.click();
+      }
+      toast('Exportado', `Relatório em ${fmt.toUpperCase()}`);
+    });
+
+    // Comunicação
+    $('#postForum').addEventListener('click', ()=>{
+      const title = $('#forumTitle').value.trim();
+      const msg = $('#forumMsg').value.trim();
+      if(!title || !msg){ toast('Erro','Título e mensagem são obrigatórios.'); return; }
+      state.forum.push({ id: crypto.randomUUID(), title, msg, time: new Date() });
+      renderForum();
+      $('#forumTitle').value=''; $('#forumMsg').value='';
+      toast('Publicado', title);
+    });
+    function renderForum(){
+      const list = $('#forumList'); list.innerHTML = '';
+      state.forum.slice().reverse().forEach(f=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${f.title}</strong> <span class="muted">${f.msg}</span></div>
+                        <span class="tag">${new Date(f.time).toLocaleString()}</span>`;
+        list.appendChild(el);
+      });
+    }
+
+    $('#sendMsg').addEventListener('click', ()=>{
+      const sid = $('#msgStudent').value;
+      const txt = $('#msgText').value.trim();
+      const st = state.students.find(s=>s.id===sid);
+      if(!sid || !txt || !st){ toast('Erro','Selecione o aluno e escreva uma mensagem.'); return; }
+      state.messages.push({ id: crypto.randomUUID(), to: st.name, text: txt, time: new Date() });
+      renderMessages();
+      $('#msgText').value='';
+      toast('Mensagem enviada', `Para ${st.name}`);
+    });
+    function renderMessages(){
+      const list = $('#msgList'); list.innerHTML = '';
+      state.messages.slice().reverse().forEach(m=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${m.to}</strong> <span class="muted">${m.text}</span></div>
+                        <span class="tag">${new Date(m.time).toLocaleString()}</span>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Gamificação
+    function renderRanking(){
+      state.ranking = state.students.slice().sort((a,b)=>b.score-a.score).slice(0,10);
+      const list = $('#rankList'); list.innerHTML = '';
+      state.ranking.forEach((r,i)=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<span>#${i+1} ${r.name}</span><span class="score">${r.score} pts</span>`;
+        list.appendChild(el);
+      });
+    }
+    $('#grantBadge').addEventListener('click', ()=>{
+      const sid = $('#badgeStudent').value;
+      const s = state.students.find(x=>x.id===sid);
+      const type = $('#badgeType').value;
+      if(!s){ toast('Erro','Selecione o aluno.'); return; }
+      const badge = { id: crypto.randomUUID(), student: s.name, type, time: new Date() };
+      state.badges.push(badge);
+      renderBadges();
+      s.score += 5; renderStudents(); renderRanking();
+      toast('Medalha concedida', `${s.name} — ${type}`);
+    });
+    function renderBadges(){
+      const list = $('#badgeList'); list.innerHTML = '';
+      state.badges.slice().reverse().forEach(b=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<span>${b.student} recebeu <strong>${b.type}</strong></span>
+                        <span class="tag">${new Date(b.time).toLocaleString()}</span>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Desafio
+    $('#createChallenge').addEventListener('click', ()=>{
+      const title = $('#challengeTitle').value.trim();
+      const hint = $('#challengeHint').value.trim();
+      if(!title){ toast('Erro','Informe um título.'); return; }
+      state.challenges.push({ id: crypto.randomUUID(), title, hint, time: new Date() });
+      renderChallenges(); toast('Desafio lançado', title);
+      $('#challengeTitle').value=''; $('#challengeHint').value='';
+    });
+    function renderChallenges(){
+      const list = $('#challengeList'); list.innerHTML = '';
+      state.challenges.slice().reverse().forEach(c=>{
+        const el = document.createElement('div');
+        el.className='item';
+        el.innerHTML = `<div><strong>${c.title}</strong> <span class="muted">Dica: ${c.hint||'—'}</span></div>
+                        <span class="tag">${new Date(c.time).toLocaleString()}</span>`;
+        list.appendChild(el);
+      });
+    }
+
+    // Inicializações
+    function initDemoData(){
+      // Turmas demo
+      ['Histologia I','Histologia II'].forEach((n,i)=>{
+        const c = { id: crypto.randomUUID(), name: `${n} - 2025.${i+1}`, shift: i? 'Noturno':'Matutino', code: 'HL-' + Math.random().toString(36).substring(2,7).toUpperCase() };
+        state.classes.push(c);
+      });
+      renderClasses();
+
+      // Alunos demo
+      const clsIds = state.classes.map(c=>c.id);
+      ['Ana Souza','Bruno Lima','Carla Mendes','Diego Rocha','Eva Martins','Felipe Alves'].forEach((n,i)=>{
+        state.students.push({ id: crypto.randomUUID(), name:n, classId: clsIds[i%clsIds.length], score: Math.floor(Math.random()*50)+10 });
+      });
+      renderStudents(); renderRanking();
+
+      // Biblioteca demo
+      [
+        {type:'Lâmina virtual', title:'Epitélio pavimentoso', desc:'Camadas delgadas; superfície de revestimento'},
+        {type:'Imagem', title:'Tecidos conjuntivos', desc:'Fibroblastos e matriz extracelular'},
+        {type:'PDF', title:'Resumo: Tecidos musculares', desc:'Esquelético vs liso vs cardíaco'}
+      ].forEach(i=>state.library.push({ id: crypto.randomUUID(), ...i }));
+      renderLibrary(); renderLessonMaterialOptions();
+
+      // Aulas demo
+      state.lessons.push({ id: crypto.randomUUID(), title:'Epitélios — Aula 1', mat: state.library[0].id, goals:'Identificar tipos de epitélio e suas funções' });
+      renderLessons();
+
+      // Quiz demo
+      const quiz = { id: crypto.randomUUID(), title:'Tecidos epiteliais', q:'Qual tecido reveste superfícies?', options:{A:'Epitelial',B:'Conjuntivo',C:'Muscular'}, correct:'A' };
+      state.quizzes.push(quiz); renderQuizzes();
+
+      // Relatórios
+      renderReports();
+
+      // Selects comunicação/gamificação
+      $('#msgStudent').innerHTML = state.students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+      $('#badgeStudent').innerHTML = state.students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+    }
+    initDemoData();
+
+    // Atualiza painel de desempenho quando algo muda significativo
+    const observer = new MutationObserver(()=>renderReports());
+    observer.observe($('#studentList'), {childList:true});
+  </script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+/* Estilo geral */
+body {
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 25px;
+  padding-bottom: 60px;
+}
+
+/* Cabeçalho */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #242546;
+  color: #fff;
+  padding: 40px;
+  position: relative;
+}
+
+.logo {
+  position: static;
+  align-items: center;
+  left: 50px;
+  top: 50px;
+  width: 200px;
+  margin-right: 20px;
+}
+
+/* Menu */
+nav ul {
+  list-style: none;
+  padding: 0px;
+  margin: 40px auto 60px auto;
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+}
+
+.bem-vindo {
+  text-align: center;
+  margin: 40px auto 40px auto;
+  max-width: 1200px;
+  color: #121822;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.bem-vindo h2 {
+  color: #0c1538;
+  margin-bottom: 15px;
+}
+
+nav a.botao {
+  text-decoration: none;
+  color: #242546;
+  font-weight: bold;
+  border-bottom: 3px solid #0c1538;
+  padding: 10px 15px;
+  transition: background-color 0.3s;
+}
+
+nav a.botao:hover {
+  background-color: #727171;
+  border-radius: 5px;
+  color: #fff;
+}
+
+/* Introdução */
+.introducao {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 800px;
+  color: #121822;
+}
+
+/* Métodos de estudo */
+.metodos-estudo {
+  text-align: center;
+  margin: 30px auto;
+}
+
+.btn-metodo {
+  background-color: #1a1935; /* verde inédito */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-metodo:hover {
+  background-color: #181535;
+  transform: scale(1.05);
+}
+
+.submenu {
+  display: none;
+  margin-top: 15px;
+}
+
+.btn-sub {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px 15px;
+  background-color: #37364d;
+  color: #f4f4f7;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.btn-sub:hover {
+  background-color: #0c1538;
+}
+
+/* Sessão de tecidos */
+.tecidos {
+  margin: 40px;
+  text-align: center;
+}
+
+.cards-tecidos {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Rodapé */
+/* Rodapé fixo */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #242546;
+  color: #fff;
+
+  position: fixed;   /* fixa no viewport */
+  bottom: 0;         /* cola na parte inferior */
+  left: 0;
+  width: 100%;       /* ocupa toda a largura */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cards-tecidos {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.contato {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.contato h2 {
+  text-align: center;
+  color: #0c1538;
+  margin-bottom: 20px;
+}
+
+.form-contato label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #242546;
+}
+
+.form-contato input,
+.form-contato textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #f4f4f4;
+}
+
+.form-contato button {
+  margin-top: 20px;
+}
+.referencias {
+  max-width: 800px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.referencias h2 {
+  text-align: center;
+  color: #0c1538;
+  margin-bottom: 20px;
+}
+
+.lista-referencias {
+  list-style-type: decimal;
+  padding-left: 20px;
+  line-height: 1.6;
+  color: #242546;
+}
+
+.estudante {
+  max-width: 1000px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.progresso {
+  margin: 20px 0;
+}
+
+.barra {
+  width: 100%;
+  background-color: #ccc;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.preenchimento {
+  background-color: #242546;
+  color: #fff;
+  text-align: center;
+  padding: 5px;
+  border-radius: 20px;
+}
+
+/* Área dos métodos de preparo */
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+  text-align: justify;
+}
+
+/* Cada método em formato de cartão */
+.metodo {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+  text-align: justify;
+}
+
+.metodo:hover {
+  transform: translateY(-5px);
+}
+
+/* Título do método */
+.metodo h2 {
+  font-size: 1.2rem;
+  color: #009688; /* verde para diferenciar dos conceitos */
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+/* Texto explicativo do método */
+.metodo p {
+  font-size: 0.95rem;
+  color: #333333;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Lista de etapas ou técnicas */
+.metodo ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  text-align: justify;
+}
+
+.metodo ul li {
+  background: #e0f2f1; /* tom suave de verde */
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #444444;
+  text-align: justify;
+}
+.tecido {
+  max-width: 1000px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.bloco {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bloco.invertido {
+  flex-direction: row-reverse; /* inverte ordem: texto antes da imagem */
+}
+
+.img-tecido {
+  width: 40%;       /* imagem ocupa 40% */
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.texto {
+  width: 60%;       /* texto ocupa 60% */
+  text-align: justify;
+}
+.card-hover {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.card-hover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.card-hover .img-hover {
+  opacity: 0; /* escondida inicialmente */
+}
+
+.card-hover:hover .img-normal {
+  opacity: 0; /* some ao passar o mouse */
+}
+
+.card-hover:hover .img-hover {
+  opacity: 1; /* aparece ao passar o mouse */
+}
+
+.card-hover .descricao {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(36,37,70,0.9);
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.card-hover:hover .descricao {
+  opacity: 1; /* card aparece junto com a troca da imagem */
+}
+.card-hover {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  margin: 20px auto;
+}
+
+.card-hover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.card-hover .img-hover {
+  opacity: 0;
+}
+
+.card-hover:hover .img-normal {
+  opacity: 0;
+}
+
+.card-hover:hover .img-hover {
+  opacity: 1;
+}
+
+.card-hover .descricao {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(36,37,70,0.9);
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.card-hover:hover .descricao {
+  opacity: 1;
+}
+.btn-voltar {
+  display: inline-block;
+  margin: 30px auto;
+  padding: 12px 24px;
+  background-color: #242546;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+  background-color: #0c1538;
+  position: absolute;
+  align-items: center;
+}

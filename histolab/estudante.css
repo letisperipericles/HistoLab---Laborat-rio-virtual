@@ -1,0 +1,148 @@
+/* ===== Reset básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 220px;
+  background: #14204a;
+  color: #fff;
+  height: 100vh;
+  float: left;
+  padding: 20px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.sidebar li:hover {
+  background: #1c2a63;
+}
+
+/* ===== Área principal ===== */
+.main {
+  margin-left: 240px;
+  padding: 20px;
+}
+
+.main h1 {
+  margin-bottom: 20px;
+  color: #14204a;
+}
+
+/* ===== Seções ===== */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Cards ===== */
+.card {
+  background: #fff;
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: #14204a;
+}
+
+/* ===== Botões ===== */
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #14204a;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 8px;
+}
+
+button:hover {
+  background: #1c2a63;
+}
+
+/* ===== Listas ===== */
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===== Textarea e inputs ===== */
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: #14204a;
+  box-shadow: 0 0 0 2px rgba(20,32,74,0.2);
+}
+/* ===== Botões de links externos ===== */
+.botao-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn-link {
+  text-decoration: none;
+  background: #14204a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn-link:hover {
+  background: #1c2a63;
+}

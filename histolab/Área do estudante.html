@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Histolab - Área do Estudante</title>
+  <!-- Importa o CSS externo -->
+  <link rel="stylesheet" href="estudante.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Histolab</h2>
+    <ul>
+      <li onclick="showSection('dashboard')">📊 Dashboard</li>
+      <li onclick="showSection('turma')">👥 Minha Turma</li>
+      <li onclick="showSection('conteudo')">📚 Conteúdo</li>
+      <li onclick="showSection('avaliacoes')">✅ Avaliações</li>
+      <li onclick="showSection('comunicacao')">💬 Comunicação</li>
+      <li onclick="showSection('gamificacao')">🏅 Gamificação</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <h1>Área do Estudante</h1>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="section active">
+      <div class="card">
+        <h3>Meu Progresso</h3>
+        <p>Nota média: <span id="notaMedia">8.2</span></p>
+        <p>Medalhas conquistadas: 🏅🏅</p>
+      </div>
+      <div class="card">
+        <h3>Notificações</h3>
+        <ul id="notificacoes">
+          <li>Professor recomendou revisar tecido epitelial.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Turma -->
+    <div id="turma" class="section">
+      <div class="card">
+        <h3>Minha Turma</h3>
+        <p>Histologia I - 2025.2</p>
+        <p>Código de acesso: HL-AB123</p>
+      </div>
+      <div class="card">
+        <h3>Colegas</h3>
+        <ul>
+          <li>Ana Souza</li>
+          <li>Bruno Lima</li>
+          <li>Carla Mendes</li>
+        </ul>
+      </div>
+    </div>
+
+<!-- Conteúdo -->
+<div id="conteudo" class="section">
+  <div class="card">
+    <h3>Acesso recente</h3>
+    <ul>
+      <li>📄 Epitélio pavimentoso (PDF)</li>
+      <li>🖼️ Tecidos conjuntivos (Imagem)</li>
+      <li>🎥 Aula sobre tecido muscular (Vídeo)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Materiais de Estudo</h3>
+    <div class="botao-links">
+      <a href="https://histolab.com/aulas" target="_blank" class="btn-link">🎥 Aulas</a>
+      <a href="https://histolab.com/apostila" target="_blank" class="btn-link">📄 Apostila</a>
+      <a href="https://histolab.com/exercicios" target="_blank" class="btn-link">📝 Exercícios</a>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Avaliações -->
+    <div id="avaliacoes" class="section">
+      <div class="card">
+        <h3>Quiz disponível</h3>
+        <p>Pergunta: Qual tecido reveste superfícies?</p>
+        <button onclick="responderQuiz('A')">A) Epitelial</button>
+        <button onclick="responderQuiz('B')">B) Conjuntivo</button>
+        <button onclick="responderQuiz('C')">C) Muscular</button>
+        <p id="resultadoQuiz"></p>
+      </div>
+    </div>
+
+    <!-- Comunicação -->
+    <div id="Dúvidas" class="section">
+      <div class="card">
+        <h3>Fórum</h3>
+        <textarea id="duvida" placeholder="Escreva sua dúvida..."></textarea>
+        <button onclick="postarDuvida()">Postar</button>
+        <ul id="forum"></ul>
+      </div>
+      <div class="card">
+        <h3>Mensagens do Professor</h3>
+        <ul>
+          <li>“Ótimo trabalho na identificação de epitélio!”</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gamificação -->
+    <div id="gamificacao" class="section">
+      <div class="card">
+        <h3>Medalhas</h3>
+        <p>🏅 Explorador de Lâminas</p>
+        <p>🔬 Mestre do Microscópio</p>
+      </div>
+      <div class="card">
+        <h3>Ranking</h3>
+        <ol>
+          <li>Ana Souza - 120 pts</li>
+          <li>Você - 115 pts</li>
+          <li>Bruno Lima - 100 pts</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Desafio Ativo</h3>
+        <p>Identifique o tecido na lâmina surpresa!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function responderQuiz(resp){
+      if(resp === 'A'){
+        document.getElementById('resultadoQuiz').textContent = "✅ Correto! Epitelial reveste superfícies.";
+      } else {
+        document.getElementById('resultadoQuiz').textContent = "❌ Incorreto. Revise os epitélios.";
+      }
+    }
+
+    function postarDuvida(){
+      const duvida = document.getElementById('duvida').value;
+      if(duvida){
+        const li = document.createElement('li');
+        li.textContent = duvida;
+        document.getElementById('forum').appendChild(li);
+        document.getElementById('duvida').value = "";
+      }
+    }
+  </script>
+</body>
+</html>

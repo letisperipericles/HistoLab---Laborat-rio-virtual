@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HistoLab — Conceitos básicos de Histologia</title>
+
+  <style>
+    :root{
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --border: #374151;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      background: linear-gradient(135deg, var(--bg), #0b1020 60%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+    .title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: #0d1426;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: all .2s ease;
+    }
+    .tab:hover {
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 2px #38bdf822;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #0d1426, #182034);
+      border-color: var(--accent);
+    }
+
+    /* Grid de conceitos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    /* Cartões principais */
+    .card {
+      grid-column: span 12;
+      background:
+        linear-gradient(180deg, #1f2937ee, #1f2937f8),
+        radial-gradient(1200px 1200px at 0% 0%, #ffffff0a, #0000);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 32px #0000004a;
+      align-items: center;
+    }
+    @media (min-width: 720px) {
+      .card.half { grid-column: span 6; }
+      .card.third { grid-column: span 4; }
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Lista com rótulos em destaque */
+    .list {
+      display: grid;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #202a38;
+    }
+    .item b {
+      color: #fff;
+    }
+    .item span {
+      color: var(--muted);
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 28px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #121826;
+      display: grid; gap: 8px;
+      color: var(--muted);
+    }
+    .refs {
+      display: grid; gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Acessibilidade visual */
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header aria-label="Cabeçalho">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="title">
+        <h1>Conceitos básicos de Histologia</h1>
+        <p>Estrutura essencial: definição, níveis de organização, tipos de tecidos, técnicas e importância.</p>
+      </div>
+    </header>
+
+    <main aria-label="Conteúdo">
+      <section id="conceitos" class="grid">
+        <!-- Preparação das amostras -->
+        <article class="card">
+          <h2>Preparação de amostras para exame microscópico</h2>
+          <p>
+            A observação histológica depende do microscópio, já que células e componentes da matriz extracelular são muito pequenos. Pesquisas em áreas como química, fisiologia, imunologia e patologia são fundamentais para compreender a biologia celular e tecidual, além das interações entre seus elementos na saúde e na doença. O conhecimento das ferramentas e métodos de investigação é essencial para entender a estrutura e o funcionamento dos tecidos e órgãos.O método mais comum para estudo em microscópio de luz é a preparação de cortes histológicos. Nesse tipo de microscópio, a imagem é formada pela passagem de feixes de luz através da amostra. Estruturas vivas e transparentes, como membranas finas de animais (ex.: mesentério, cauda de girino, bolsa jugal de hamster), podem ser observadas diretamente. No entanto, tecidos e órgãos mais espessos precisam ser seccionados em cortes muito delgados, obtidos com instrumentos de precisão chamados micrótomos, após passarem por etapas específicas de tratamento.
+          </p>
+        </article>
+
+        <!-- Níveis de organização -->
+        <article class="card half">
+          <h2>Preparação de espécimes para exame microscópico</h2>
+          <div class="list" role="list">
+            <div class="item" role="listitem">
+              <b>Fixação:</b> <span>Preserva tecidos e células, evitando autólise e degradação. Pode ser química (formaldeído, glutaraldeído) ou física (congelação).</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Inclusão:</b> <span>Tecidos são infiltrados com parafina ou resina para ficarem rígidos e poderem ser cortados em micrótomo.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Corte:</b> <span>Fragmentos endurecidos são seccionados em lâminas ultrafinas (1–10 μm) usando micrótomo ou crióstato.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Coloração:</b> <span>Aplicação de corantes (ex.: hematoxilina-eosina) para evidenciar estruturas celulares e componentes da matriz extracelular.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Principais tipos de tecidos -->
+        <article class="card half">
+          <h2>Principais corantes utilizados na Histologia</h2>
+          <div class="list" role="list">
+            <div class="item" role="listitem">
+              <b>Hematoxilina:</b> <span>atua como corante básico, corando estruturas ácidas (como o núcleo e regiões ricas em RNA) em azul ou violeta.</span>
+            </div>
+            <div class="item" role="listitem">
+              <b>Eosina:</b> <span>é um corante ácido, que marca componentes básicos (citoplasma, proteínas e colágeno) em tons de rosa.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Técnicas básicas de estudo -->
+<article class="card third">
+  <h2>Microscopia óptica</h2>
+  <div class="list">
+    <!-- Microscopia óptica -->
+    <div class="item">
+      <b>Microscopia de luz convencional:</b> 
+      <span>Usa corantes e transiluminação; amplia até 1000–1500x.</span>
+    </div>
+    <div class="item">
+      <b>Contraste de fase:</b> 
+      <span>Permite observar células vivas e cortes não corados.</span>
+    </div>
+    <div class="item">
+      <b>Contraste diferencial (Nomarski):</b> 
+      <span>Produz imagens com aparência tridimensional em preto e branco.</span>
+    </div>
+    <div class="item">
+      <b>Confocal:</b> 
+      <span>Usa laser e orifício seletivo; foca apenas um plano delgado com alta precisão.</span>
+    </div>
+    <div class="item">
+      <b>Fluorescência:</b> 
+      <span>Utiliza corantes fluorescentes; moléculas emitem luz colorida para localizar DNA, RNA e proteínas.</span>
+    </div>
+        </article>
+
+        <!-- Dicas de estudo (opcional) -->
+        <article class="card third">
+          <h2>Microscopia eletrônica</h2>
+          <div class="list">
+            <div class="item">
+              <b>Eletrônica de transmissão (MET):</b> <span>eixe de elétrons atravessa o espécime; mostra detalhes internos da célula.</span>
+            </div>
+            <div class="item">
+              <b>Eletrônica de varredura (MEV):</b> <span>Feixe de elétrons varre a superfície; gera imagens tridimensionais da topografia celular.</span>
+            </div>
+            <div class="item">
+              <b>Criogenia (Cryo-EM):</b> <span>Observa estruturas biológicas congeladas em estado quase natural.</span>
+            </div>
+            <div class="item">
+              <b>Varredura com emissão de campo:</b> <span>Maior resolução de superfícies, usada em materiais e biologia avançada.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <a href="index.html" class="btn-voltar">Voltar para o início</a>
+
+    <footer aria-label="Rodapé">
+      <div style="margin-top:6px;">© 2025 HistoLab — Todos os direitos reservados</div>
+    </footer>
+  </div>
+</body>
+</html>
